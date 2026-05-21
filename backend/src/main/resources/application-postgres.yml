@@ -1,0 +1,11 @@
+# Optional profile: PostgreSQL without Docker (use with dev: spring.profiles.active=dev,postgres)
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:codecollab}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:codecollab}
+    password: ${DB_PASSWORD:codecollab}
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
